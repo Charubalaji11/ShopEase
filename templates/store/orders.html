@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>My orders</h1>
+{% for o in orders %}<p class="panel"><a href="{% url 'order' o.order_id %}">{{ o.order_id }}</a><br>{{ o.created|date:"d M Y" }}, ₹{{ o.total }}, {{ o.status }}</p>
+{% empty %}<p>No orders yet. <a href="{% url 'home' %}">Start shopping</a></p>{% endfor %}
+{% endblock %}

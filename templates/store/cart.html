@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h1>Your cart</h1>
+{% for i in items %}<div class="row"><img src="{{ i.product.image.url }}" alt="">
+<a href="{% url 'product' i.product.pk %}">{{ i.product.name }}<br>₹{{ i.product.price }}</a>
+<form method="post" action="{% url 'cart_update' i.product.pk %}">{% csrf_token %}
+<button name="action" value="decrease" aria-label="Decrease">−</button> <b>{{ i.qty }}</b>
+<button name="action" value="increase" aria-label="Increase">+</button>
+<button name="action" value="remove">Remove</button></form><strong>₹{{ i.subtotal }}</strong></div>
+{% empty %}<p>Your cart is empty. <a href="{% url 'home' %}">Start shopping</a></p>{% endfor %}
+{% if items %}<h2>Total: ₹{{ total }}</h2><a class="btn" href="{% url 'checkout' %}">Checkout</a>{% endif %}
+{% endblock %}

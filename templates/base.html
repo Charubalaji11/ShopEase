@@ -1,0 +1,12 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEase</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head><body>
+<header><a class="logo" href="{% url 'home' %}">ShopEase</a>
+<button id="menu" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="{% url 'home' %}">Shop</a><a href="{% url 'cart' %}">Cart ({{ cart_count }})</a>
+{% if user.is_authenticated %}<a href="{% url 'orders' %}">My orders</a>{% if user.is_staff %}<a href="{% url 'admin:index' %}">Admin</a>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+{% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Register</a>{% endif %}</nav></header>
+<main>{% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+<footer><strong>ShopEase</strong><p>A student project. Payments are simulated.</p><a href="{% url 'home' %}">Shop</a> <a href="{% url 'orders' %}">Track orders</a></footer>
+<script src="{% static 'js/main.js' %}"></script></body></html>

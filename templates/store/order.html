@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Order confirmation</h1>
+<p>Order ID: <b>{{ order.order_id }}</b><br>Status: {{ order.status }}<br>Placed: {{ order.created }}</p>
+<p>Deliver to {{ order.full_name }}, {{ order.address }}, {{ order.city }} {{ order.pincode }}. Phone {{ order.phone }}</p>
+<ul>{% for i in order.items.all %}<li>{{ i.name }} × {{ i.quantity }}: ₹{{ i.subtotal }}</li>{% endfor %}</ul>
+<h2>Total: ₹{{ order.total }}</h2><a href="{% url 'orders' %}">All my orders</a>
+{% endblock %}

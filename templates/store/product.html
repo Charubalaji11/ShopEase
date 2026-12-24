@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<a href="{% url 'home' %}">Back to shop</a>
+<div class="split"><img src="{{ p.image.url }}" alt="{{ p.name }}"><div>
+<h1>{{ p.name }}</h1><p>{{ p.category }}, rated {{ p.rating }} ★</p><h2>₹{{ p.price }}</h2><p>{{ p.description }}</p>
+<p>{% if p.stock %}In stock: {{ p.stock }} available{% else %}Currently unavailable{% endif %}</p>
+{% include "store/add.html" %}</div></div>
+{% endblock %}

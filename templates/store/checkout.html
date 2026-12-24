@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Checkout</h1>
+<ul>{% for i in items %}<li>{{ i.product.name }} × {{ i.qty }}: ₹{{ i.subtotal }}</li>{% endfor %}</ul>
+<h2>Total: ₹{{ total }}</h2><p>Simulated cash on delivery. No money is charged.</p>
+<form class="panel" method="post">{% csrf_token %}{{ form.as_p }}<button class="btn">Place order</button></form>
+{% endblock %}

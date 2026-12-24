@@ -1,0 +1,2 @@
+{% if p.stock %}<form method="post" action="{% url 'cart_update' p.pk %}">{% csrf_token %}<button class="btn" name="action" value="add">Add to cart</button></form>
+{% else %}<p class="error">Out of stock</p>{% endif %}

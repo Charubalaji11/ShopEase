@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Everyday things, easily yours.</h1><p>Gadgets, clothes, books and home picks.</p><a class="btn light" href="#products">Browse products</a></section>
+<form class="filters" id="products" action="#products">
+<input type="search" name="q" value="{{ q }}" placeholder="Search by name" aria-label="Search">
+<select name="category" data-auto aria-label="Category"><option value="">All categories</option>
+{% for c in categories %}<option value="{{ c.pk }}" {% if category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<select name="sort" data-auto aria-label="Sort"><option value="">Featured</option>
+<option value="low" {% if sort == "low" %}selected{% endif %}>Price: low to high</option>
+<option value="high" {% if sort == "high" %}selected{% endif %}>Price: high to low</option></select>
+<button class="btn">Search</button></form>
+<div class="grid">{% for p in page %}<article class="card">
+<a href="{% url 'product' p.pk %}"><img src="{{ p.image.url }}" alt="{{ p.name }}"><h3>{{ p.name }}</h3></a>
+<small>{{ p.category }}, rated {{ p.rating }} ★</small><p>{{ p.description|truncatechars:70 }}</p><strong>₹{{ p.price }}</strong>
+{% include "store/add.html" %}</article>
+{% empty %}<p>No products match. <a href="{% url 'home' %}">Clear filters</a></p>{% endfor %}</div>
+<p>{% if page.has_previous %}<a href="?{{ params }}&page={{ page.previous_page_number }}">Previous</a>{% endif %}
+{% if page.has_next %}<a href="?{{ params }}&page={{ page.next_page_number }}">Next</a>{% endif %}</p>
+{% endblock %}

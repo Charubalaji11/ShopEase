@@ -1,0 +1,21 @@
+:root{--ink:#17213a;--brand:#2946c7;--sun:#ffc83d;--bg:#f5f7fc}
+*{box-sizing:border-box}body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+a{color:var(--brand)}img{max-width:100%}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:1rem 5%;background:#fff;border-bottom:3px solid var(--sun)}
+.logo{font-size:1.6rem;font-weight:bold;text-decoration:none}nav{display:flex;gap:1.2rem;align-items:center}nav form{margin:0}#menu{display:none}
+main{max-width:1100px;margin:auto;padding:1.5rem;min-height:70vh}
+.hero{background:var(--brand);color:#fff;padding:3.5rem 2rem;border-radius:4px 48px}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:0}
+.btn,button{display:inline-block;font:inherit;padding:.5rem 1rem;border:1px solid var(--brand);border-radius:6px;background:#fff;color:var(--brand);cursor:pointer;text-decoration:none;transition:.2s}
+.btn{background:var(--brand);color:#fff}.btn:hover,button:hover{filter:brightness(.9)}.light{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+input,select,textarea{font:inherit;padding:.5rem;border:1px solid #aab;border-radius:6px;max-width:100%}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:2rem 0}.filters input{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem}
+.card,.panel,.row{background:#fff;border:1px solid #dde;border-radius:10px;padding:1rem}
+.card{transition:transform .2s}.card:hover{transform:translateY(-4px);border-color:var(--brand)}.card a{text-decoration:none}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1rem}
+.row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}.row img{width:80px}
+.panel{max-width:480px}.panel input,.panel textarea{width:100%}
+.msg{padding:.8rem;background:#e3f8e8}.error,.errorlist{color:#b00020}
+footer{background:var(--ink);color:#fff;text-align:center;padding:2rem}footer a{color:var(--sun);margin:0 .5rem}
+@media(max-width:650px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}nav.open{display:flex}.split{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
